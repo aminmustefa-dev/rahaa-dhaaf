@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Rahaa</title>
+<meta name="claude:search" content="A romantic birthday gift website for a girlfriend named Hana, from Amare. Open the gift, read a love letter, scroll a timeline of moments, tap cards for reasons to love her, then blow out a candle for a confetti finale. Soft rose and plum look, English and Amharic with a language toggle.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A birthday gift for Hana">
+<meta name="theme-color" content="#d9436f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For Hana ♥">
+<meta property="og:description" content="Open your gift">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Ethiopic:wght@400;600&display=swap">
+<style>
+/* Layout: one centered column of soft sections on a blush-to-plum ground; the intro gate opens into letter, timeline, reason cards and a candle finale. */
+:root{
+  --bg:#fff4f5; --bg2:#ffe3e8; --ink:#4a1f33; --muted:#8a5a6c;
+  --rose:#d9436f; --rose-soft:#f7b5c6; --card:#ffffff; --line:#f0c9d3; --gold:#c98a2b;
+  --display:"Fraunces","Noto Sans Ethiopic",Georgia,serif;
+  --body:"DM Sans","Noto Sans Ethiopic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#240f1d; --bg2:#3a1630; --ink:#ffe9ee; --muted:#d6a3b5;
+  --rose:#ff7a9d; --rose-soft:#7a2c49; --card:#35172b; --line:#5a2943; --gold:#f0c26a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#240f1d; --bg2:#3a1630; --ink:#ffe9ee; --muted:#d6a3b5;
+  --rose:#ff7a9d; --rose-soft:#7a2c49; --card:#35172b; --line:#5a2943; --gold:#f0c26a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;min-height:100vh;min-height:100dvh;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 72px}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,6vw,2.3rem);text-align:center;margin-bottom:28px}
+section{margin-top:84px}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700;text-align:center}
+.bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);padding:10px 0;z-index:5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:40px;border-radius:99px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* intro */
+.hero{text-align:center;padding-top:8vh}
+.hero h1{font-size:clamp(2.6rem,12vw,4.6rem);color:var(--rose);margin:14px 0 18px}
+.hero p{color:var(--muted);max-width:30ch;margin:0 auto 30px}
+.heart{width:86px;height:86px;margin:0 auto;display:block;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.cta{font:inherit;font-weight:700;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:14px 32px;cursor:pointer;box-shadow:0 8px 22px rgba(217,67,111,.4);box-shadow:0 8px 22px color-mix(in srgb,var(--rose) 40%,transparent)}
+.cta:active{transform:translateY(1px)}
+#gift[hidden]{display:none}
+/* letter */
+.letter{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:30px 26px;box-shadow:0 14px 34px rgba(217,67,111,.14);box-shadow:0 14px 34px color-mix(in srgb,var(--rose) 14%,transparent)}
+.letter p{margin:0 0 16px}
+.letter .sign{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--rose);margin:24px 0 0;text-align:right}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--rose-soft);display:grid;gap:26px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px var(--bg)}
+.tl h3{font-size:1.3rem;margin-bottom:4px}
+.tl p{margin:0;color:var(--muted)}
+/* reasons */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.rc{font:inherit;color:inherit;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px 14px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0}
+.rc .t{font-family:var(--display);font-style:italic;font-weight:600;font-size:1.2rem}
+.rc .b{display:none;color:var(--muted);font-size:.95rem}
+.rc .hint{font-size:.75rem;color:var(--rose);letter-spacing:.08em;text-transform:uppercase}
+.rc[aria-expanded="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.rc[aria-expanded="true"] .b{display:block;color:#fff}
+.rc[aria-expanded="true"] .hint{display:none}
+/* extras */
+.count{display:inline-flex;flex-direction:column;gap:2px;margin-top:22px;padding:10px 22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--muted);font-size:.9rem}
+.count b{font-family:var(--display);font-style:italic;font-size:1.8rem;color:var(--rose);line-height:1.1}
+.count .d{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--ink)}
+.sub{text-align:center;color:var(--muted);margin:-16px auto 22px;max-width:34ch}
+.cps{display:grid;gap:12px}
+.cp{font:inherit;color:inherit;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px;border:2px dashed var(--rose-soft);background:var(--card);border-radius:14px;padding:16px 18px;cursor:pointer;min-width:0}
+.cp span{min-width:0}
+.cp em{font-style:normal;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);white-space:nowrap}
+.cp.done{border-style:solid;border-color:var(--rose);background:var(--card);background:color-mix(in srgb,var(--rose) 12%,var(--card))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center}
+.out{font-family:var(--display);font-style:italic;font-size:1.35rem;line-height:1.35;min-height:3.8em;display:flex;align-items:center;justify-content:center;margin:0 0 18px;text-wrap:balance}
+.cta.alt{background:transparent;color:var(--rose);border:2px solid var(--rose);box-shadow:none}
+.cta:disabled{opacity:.6;cursor:default}
+textarea{font:inherit;width:100%;min-height:96px;margin:18px 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.saved{color:var(--rose);min-height:1.6em;margin:10px 0 0}
+/* finale */
+.finale{text-align:center}
+.cake{width:150px;margin:0 auto 10px;display:block}
+.flame{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.92,1.1)}}
+.out .flame{display:none}
+#wish{margin-top:30px}
+#wish h2{color:var(--rose);font-size:clamp(2rem,9vw,3.2rem);margin-bottom:10px}
+#wish[hidden]{display:none}
+#wish p{color:var(--muted);max-width:32ch;margin:0 auto}
+canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.float{position:fixed;bottom:-30px;pointer-events:none;z-index:1;color:var(--rose-soft);animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (min-width:900px){body{font-size:19px}.wrap{max-width:720px}}
+@media (prefers-reduced-motion:reduce){.heart,.flame{animation:none}.float{display:none}html{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <noscript><p>Please turn on JavaScript to open your gift. / ስጦታውን ለመክፈት JavaScript ያብሩ። / Kennaa banuuf JavaScript banaa.</p></noscript>
+  <div class="bar" role="group" aria-label="Language">
+    <button id="music" aria-pressed="false" aria-label="Music"></button>
+    <button id="l-en" aria-pressed="true">English</button>
+    <button id="l-am" aria-pressed="false">አማርኛ</button>
+    <button id="l-om" aria-pressed="false">Afaan Oromoo</button>
+  </div>
+
+  <header class="hero" id="intro">
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--rose)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.7 1.1 5.6 3.3 1.9-2.2 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg>
+    <div class="kicker" data-k="kicker"></div>
+    <h1 data-k="title"></h1>
+    <p data-k="introText"></p>
+    <button class="cta" id="open" data-k="open"></button>
+    <div><div class="count" id="count"></div></div>
+  </header>
+
+  <main id="gift" hidden>
+    <section id="letter">
+      <h2 data-k="letterTitle"></h2>
+      <div class="letter" id="letterBody"></div>
+    </section>
+
+    <section id="story">
+      <h2 data-k="storyTitle"></h2>
+      <ol class="tl" id="tl"></ol>
+    </section>
+
+    <section id="reasons">
+      <h2 data-k="reasonsTitle"></h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="couponsSec">
+      <h2 data-k="couponsTitle"></h2>
+      <p class="sub" data-k="couponsHint"></p>
+      <div class="cps" id="coupons"></div>
+    </section>
+
+    <section id="jarSec">
+      <h2 data-k="jarTitle"></h2>
+      <div class="panel">
+        <p class="out" id="jarOut"></p>
+        <button class="cta alt" id="jarBtn" data-k="jarBtn"></button>
+      </div>
+    </section>
+
+    <section id="dateSec">
+      <h2 data-k="dateTitle"></h2>
+      <div class="panel">
+        <p class="out" id="dateOut"></p>
+        <button class="cta alt" id="dateBtn" data-k="dateBtn"></button>
+      </div>
+    </section>
+
+    <section class="finale" id="finale">
+      <h2 data-k="finaleTitle"></h2>
+      <svg class="cake" id="cake" viewBox="0 0 150 150" aria-hidden="true">
+        <g class="flame"><path d="M75 22c9 12 10 19 0 27-10-8-9-15 0-27z" fill="#ffb02e"/><path d="M75 33c4 6 4 10 0 14-4-4-4-8 0-14z" fill="#fff3b0"/></g>
+        <rect x="72" y="46" width="6" height="26" rx="2" fill="#f7b5c6"/>
+        <rect x="22" y="72" width="106" height="30" rx="8" fill="#d9436f"/>
+        <path d="M22 84c9 8 18 8 27 0s18-8 27 0 18 8 27 0 18-8 25 0v-6H22z" fill="#fff"/>
+        <rect x="14" y="102" width="122" height="32" rx="8" fill="#f2879f"/>
+      </svg>
+      <button class="cta" id="blow" data-k="blow"></button>
+      <div id="wish" hidden>
+        <h2 data-k="wishTitle"></h2>
+        <p data-k="wishText"></p>
+        <textarea id="wishBox" aria-label="Your wish"></textarea>
+        <button class="cta" id="wishSave"></button>
+        <p class="saved" id="wishSaved"></p>
+      </div>
+    </section>
+  </main>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+/* Edit the words here: each key has an English and an Amharic version. */
+var T={
+en:{kicker:"A little gift, made only for you",title:"Happy Birthday, rahaanee",introText:"I built something small, with a lot of love inside it.",open:"Open your gift",
+ letterTitle:"A letter for you",
+ letter:["Timire, today the world celebrates the day you arrived, and I get to celebrate the person you became.","You make ordinary days feel like something I want to remember. Your laugh, your kindness, the way you care about people without being asked. I notice all of it.","I am not perfect, but I promise to keep choosing you, to listen, to grow, and to make you smile every day I can.","Thank you for being patient with me, for believing in me, and for feeling like home.","Happy birthday, my love. This year and every year after, I want to be beside you."],
+ sign:"Forever yours, lover",
+ storyTitle:"Our story so far",
+ story:[["The day we met","A normal day that quietly became the start of everything."],["Our first long talk","Hours passed like minutes, and I did not want it to end."],["When I knew","Somewhere between your smile and your kindness, I knew you were special."],["Today","Still choosing you. Still grateful for you."]],
+ reasonsTitle:"Reasons I love you",tap:"Tap to open",
+ reasons:[["Your smile","It resets my whole day."],["Your heart","You care deeply, even when no one is watching."],["Your laugh","I would do silly things just to hear it."],["Your strength","You keep going, and you make me want to do the same."],["How you listen","When you listen, I feel understood."],["You, just you","I would choose you again in every lifetime."]],
+ music:"Music",bdayDate:"december 05",daysLeft:"days until your birthday",bdayToday:"It is your birthday today!",
+ couponsTitle:"Gifts just for you",couponsHint:"Tap one to claim it. I will make it happen.",redeem:"Claim",redeemed:"Claimed",
+ coupons:["A dinner date, your choice","A movie night with all your favorite snacks","One long walk, phones away","A day where you decide everything","A hug that lasts as long as you need","A handwritten note, just for you"],
+ jarTitle:"A note from my heart",jarStart:"Tap the button for a little note from me.",jarBtn:"Give me a note",
+ jar:["You are my favorite hello and my hardest goodbye.","I am proud of you, always.","Whatever today looks like, I am on your side.","You are even more beautiful when you do not notice it.","Thank you for being you.","I still get happy when your name shows up on my phone.","Rest today. You deserve it.","You are my best decision."],
+ dateTitle:"Pick our next date",dateStart:"Not sure where to go? Let me choose for us.",dateBtn:"Surprise me",
+ dates:["Picnic in a quiet park","Coffee and a long talk","A walk at sunset","Cooking dinner together","Movie night at home","A surprise adventure"],
+ wishPlaceholder:"Write your birthday wish here...",wishSave:"Keep my wish",wishSaved:"Your wish is kept. I will do my best to make it come true.",
+ finaleTitle:"One last thing",blow:"Make a wish and blow out the candle",wishTitle:"Happy Birthday, Hana",wishText:"May this year give you everything your heart is wishing for. I love you."},
+am:{kicker:"ለአንቺ ብቻ የተሰራ ትንሽ ስጦታ",title:"መልካም ልደት፣ Timiree",introText:"ትንሽ ነገር ሠርቻለሁ፤ ውስጡ ብዙ ፍቅር አለ።",open:"ስጦታሽን ክፈቺ",
+ letterTitle:"ደብዳቤ ለአንቺ",
+ letter:["Temri፣ ዛሬ ዓለም አንቺ የተወለድሽበትን ቀን ታከብራለች፤ እኔ ደግሞ አንቺ የሆንሽውን ሰው አከብራለሁ።","ተራ ቀናትን የማስታውሳቸው ታደርጊያቸዋለሽ። ሳቅሽ፣ ደግነትሽ፣ ሰዎችን ሳይጠየቁ የምትንከባከቢበት መንገድ። ሁሉንም አያለሁ።","ፍጹም አይደለሁም፤ ግን አንቺን ዘወትር ለመምረጥ፣ ለማዳመጥ፣ ለማደግና በቻልኩት ቀን ሁሉ ፈገግ ለማሰኘት ቃል እገባለሁ።","ስለታገሽኝ፣ ስላመንሽብኝ፣ እና ቤት ስለሆንሽልኝ አመሰግናለሁ።","መልካም ልደት፣ ፍቅሬ። በዚህ ዓመትም ሆነ ከዚህ በኋላ ባሉት ዓመታት ሁሉ ከአንቺ ጎን መሆን እፈልጋለሁ።"],
+ sign:"ይንቺ አፋቃረ",
+ storyTitle:"እስካሁን ያለው ታሪካችን",
+ story:[["ያገኘንበት ቀን","ተራ የሚመስል ቀን፣ ግን በጸጥታ የሁሉም ነገር ጅምር የሆነ።"],["የመጀመሪያው ረዥም ጭውውታችን","ሰዓታት እንደ ደቂቃ አለፉ፤ እንዲያልቅም አልፈለግሁም።"],["ያወቅሁበት ጊዜ","በፈገግታሽና በደግነትሽ መካከል የተለየሽ እንደሆንሽ አወቅሁ።"],["ዛሬ","አሁንም አንቺን እመርጣለሁ፤ አሁንም አመሰግንሻለሁ።"]],
+ reasonsTitle:"የምወድሽ ምክንያቶች",tap:"ለመክፈት ንኪኝ",
+ reasons:[["ፈገግታሽ","ቀኔን ሁሉ ያስተካክለዋል።"],["ልብሽ","ማንም ባያይም በጥልቅ ትጨነቂያለሽ።"],["ሳቅሽ","እሱን ለመስማት ብቻ ሞኝ ነገር አደርጋለሁ።"],["ጥንካሬሽ","ትቀጥያለሽ፤ እኔም እንዲሁ እንድሆን ታደርጊኛለሽ።"],["አሰማመጥሽ","ስትሰሚኝ እንደተረዳሁ ይሰማኛል።"],["አንቺ ብቻ","በእያንዳንዱ ሕይወት ደግሜ እመርጥሻለሁ።"]],
+ music:"ሙዚቃ",bdayDate:"december 05",daysLeft:"ቀናት ለልደትሽ ቀርተዋል",bdayToday:"ዛሬ ልደትሽ ነው!",
+ couponsTitle:"ለአንቺ ብቻ የሆኑ ስጦታዎች",couponsHint:"አንዱን ንኪ፤ እኔ እፈጽመዋለሁ።",redeem:"ጠይቂ",redeemed:"ተጠይቋል",
+ coupons:["የምትመርጪው እራት ቀጠሮ","ፊልም ምሽት ከምትወጂው ምግብ ጋር","ስልክ የሌለበት ረዥም የእግር ጉዞ","ሁሉን አንቺ የምትወስኚበት ቀን","የምትፈልጊውን ያህል የሚቆይ እቅፍ","በእጅ የተጻፈ ማስታወሻ ለአንቺ ብቻ"],
+ jarTitle:"ከልቤ የመጣ ማስታወሻ",jarStart:"ከእኔ ትንሽ ማስታወሻ ለማግኘት ቁልፉን ንኪ።",jarBtn:"ማስታወሻ ስጪኝ",
+ jar:["አንቺ የምወደው ሰላምታዬ እና የሚከብደኝ ስንብቴ ነሽ።","ሁሌም እኮራብሻለሁ።","ዛሬ ምንም ቢሆን፣ ከጎንሽ ነኝ።","ውበትሽን ሳታስተውዪ ስትሆኚ ይበልጥ ታምሪያለሽ።","አንቺ በመሆንሽ አመሰግናለሁ።","ስምሽ ስልኬ ላይ ሲመጣ አሁንም ደስ ይለኛል።","ዛሬ አርፊ፤ ይገባሻል።","አንቺ ምርጥ ውሳኔዬ ነሽ።"],
+ dateTitle:"ቀጣዩን ቀጠሮአችንን ምረጪ",dateStart:"የት እንሂድ? እኔ ልምረጥ።",dateBtn:"አስገርሚኝ",
+ dates:["በጸጥታ ፓርክ ውስጥ ፒክኒክ","ቡና እና ረዥም ጭውውት","የጸሐይ መግቢያ ጉዞ","አብረን እራት ማብሰል","በቤት ፊልም ምሽት","ድንገተኛ ጀብዱ"],
+ wishPlaceholder:"የልደት ምኞትሽን እዚህ ጻፊ...",wishSave:"ምኞቴን አቆይ",wishSaved:"ምኞትሽ ተቀምጧል። እንዲሞላ የምችለውን ሁሉ አደርጋለሁ።",
+ finaleTitle:"አንድ የመጨረሻ ነገር",blow:"ምኞት ተመኚና ሻማውን ንፊ",wishTitle:"መልካም ልደት፣ ሐና",wishText:"ይህ ዓመት ልብሽ የሚመኘውን ሁሉ ይስጥሽ። እወድሻለሁ።"},
+om:{kicker:"Kennaa xiqqoo, si qofaaf qophaa'e",title:"Baga dhalatte , Timire",introText:"Waan xiqqoo tokko hojjedheera; jaalala baay'ee of keessaa qaba.",open:"Kennaa kee bani",
+ letterTitle:"Xalayaa siif qophaa'e",
+ letter:["Rahaayyee, har'a addunyaan guyyaa ati itti dhalatte ni kabajti; anis nama ati taate kabajuu qaba.","Guyyoonni idilee akka yaadachuu barbaadu na gooftu. Kolfa kee, gaarummaa kee, akkaataa osoo hin gaafatamin namoota itti kunuunsitu, hunda nan hubadha.","Ani guutuu miti; garuu si filachuu itti fufuuf, si dhaggeeffachuuf, guddachuuf, akkasumas guyyaa danda'ame hunda si kolfisuuf waadaa nan seena.","Naaf obsituuf, natti amantuuf, akkasumas mana natti taatuuf galatoomi.","Baga ayyaana dhalootaan geessu, jaalalaa koo. Waggaa kana fi waggoota itti aanan hundumaa si bira ta'uu barbaada."],
+ sign:"jaalataa kee kan Yeroo hunda",
+ storyTitle:"Seenaa keenya hanga ammaatti",
+ story:[["Guyyaa wal argine","Guyyaa idilee tokko, callisaan jalqaba waan hundumaa ta'e."],["Haasaa dheeraa jalqabaa keenya","Sa'aatiin akka daqiiqaatti darbe; akka dhumu hin barbaanne."],["Yeroo ani beeke","Gidduu calaqqee kee fi gaarummaa kee, addaa akka taate beekeen."],["Har'a","Amma iyyuu si filadha; amma iyyuu sin galateeffadha."]],
+ reasonsTitle:"Sababoota si jaalladhuuf",tap:"Banuuf tuqi",
+ reasons:[["Calaqqee kee","Guyyaa koo guutuu ni foyyeessa."],["Onnee kee","Namni tokko illee yoo si hin ilaalin iyyuu, cimsitee ni kunuunsita."],["Kolfa kee","Dhaga'uuf qofa waan gowwaa nan hojjedha."],["Cimina kee","Ni itti fufta, anis akkasuma akkan godhu na kakaasta."],["Akkaataa ati dhaggeeffattu","Yeroo na dhaggeeffattu, akka na hubatamee natti dhaga'ama."],["Ati, ati qofa","Jireenya hunda keessatti si deebi'ee nan fila."]],
+ music:"Muuziqaa",bdayDate:" muddee 05",daysLeft:"guyyoonni ayyaana dhaloota keetiif hafan",bdayToday:"Har'a ayyaana dhaloota keeti!",
+ couponsTitle:"Kennaawwan si qofaaf",couponsHint:"Tokko tuqi, ni raawwadha.",redeem:"Fudhadhu",redeemed:"Fudhatame",
+ coupons:["Beellama sooruu, filannoo kee","Halkan fiilmii nyaata ati jaallattu waliin","Deemsa dheeraa tokko, bilbilli malee","Guyyaa ati hunda murteessitu","Hammachuu akka feetetti turu","Barreeffama harkaan barreeffame, si qofaaf"],
+ jarTitle:"Ergaa onnee kootii",jarStart:"Ergaa xiqqoo koo argachuuf button tuqi.",jarBtn:"Ergaa naaf kenni",
+ jar:["Ati nagaa jalqabaa koo isam jaalladhu, gargar bahuu koo isa ulfaatudha.","Yeroo hunda sittiin boona.","Har'i akkamitti iyyuu yoo ta'e, ani cinaa keeti.","Yeroo ati hin hubanne caalaa bareedda.","Ati taatee jirtuuf galatoomi.","Yeroo maqaan kee bilbila khiyya irratti mul'atu amma iyyuu niin gammada.","Har'a boqodhu; siif mudata.","Ati murtii koo isa  hunda caaluudha."],
+ dateTitle:"Beellama itti aanu filadhu",dateStart:"Eessa deemnu hin beektuu? Anuu nuuf haa filadhu.",dateBtn:"Na dinqisiisi",
+ dates:["Nyaata bakka callaa tokkoo","Buna fi haasaa dheeraa","Deemsa lixxa aduu","Waliin nyaata bilcheessuu","Halkan fiilmii manatti","Imala dinqisiisaa"],
+ wishPlaceholder:"Hawwii ayyaana dhaloota kee asitti barreessi...",wishSave:"Hawwii koo kuusi",wishSaved:"Hawwiin kee kuufameera. Dhugoomsuuf anaan danda'e nan godha.",
+ finaleTitle:"Waan tokko dhumaa",blow:"Hawwii hawwi, ibsaa fuufi",wishTitle:"Ayyaana Dhaloota Gammachiisaa, Timiree",wishText:"Waggaan kana waan onneen kee hawwitu hunda siif haa kennu.siin jaalladha."}
+};
+var lang="en";
+function $(s){return document.querySelector(s)}
+var redeemed={},jarI=-1,dateI=-1,wishSaved=false;
+try{redeemed=JSON.parse(localStorage.getItem("hana-cp")||"{}")}catch(e){}
+try{var w=localStorage.getItem("hana-wish");if(w){$("#wishBox").value=w;wishSaved=true}}catch(e){}
+function pick(n,not){var i;do{i=Math.floor(Math.random()*n)}while(i===not&&n>1);return i}
+function renderExtra(){
+  var t=T[lang];
+  var now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),tg=new Date(now.getFullYear(),11,05);
+  if(tg<d0)tg=new Date(now.getFullYear()+1,11,19);
+  var left=Math.round((tg-d0)/864e5);
+  $("#count").innerHTML=left===0?'<span class="d">'+t.bdayDate+"</span><b>"+t.bdayToday+"</b>":'<span class="d">'+t.bdayDate+"</span><b>"+left+"</b><span>"+t.daysLeft+"</span>";
+  $("#coupons").innerHTML=t.coupons.map(function(c,i){var d=redeemed[i];
+    return '<button class="cp'+(d?" done":"")+'" data-i="'+i+'"><span>'+c+"</span><em>"+(d?t.redeemed:t.redeem)+"</em></button>"}).join("");
+  document.querySelectorAll(".cp").forEach(function(b){b.onclick=function(){
+    redeemed[b.dataset.i]=true;try{localStorage.setItem("hana-cp",JSON.stringify(redeemed))}catch(e){}
+    renderExtra();if(!reduce)burst()}});
+  $("#music").textContent="♪ "+t.music;
+  $("#jarOut").textContent=jarI<0?t.jarStart:t.jar[jarI];
+  $("#dateOut").textContent=dateI<0?t.dateStart:t.dates[dateI];
+  $("#wishBox").placeholder=t.wishPlaceholder;
+  $("#wishSave").textContent=t.wishSave;
+  $("#wishSaved").textContent=wishSaved?t.wishSaved:"";
+}
+/* Happy Birthday melody, played with Web Audio as soft music-box notes */
+var actx=null,master=null,musicOn=false,loopT=null;
+var MEL=[[392,.75],[392,.25],[440,1],[392,1],[523.25,1],[493.88,2],[392,.75],[392,.25],[440,1],[392,1],[587.33,1],[523.25,2],[392,.75],[392,.25],[783.99,1],[659.25,1],[523.25,1],[493.88,1],[440,2],[698.46,.75],[698.46,.25],[659.25,1],[523.25,1],[587.33,1],[523.25,2]];
+function playTune(){
+  if(!actx||!musicOn)return;
+  master=actx.createGain();master.gain.value=.22;master.connect(actx.destination);
+  var t=actx.currentTime+.1,b=.62;
+  MEL.forEach(function(n){
+    var dur=n[1]*b,len=Math.max(dur,.5)+.5;
+    [1,2].forEach(function(h){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type="sine";o.frequency.value=n[0]*h;
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(h===1?.9:.25,t+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+len);
+      o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.1);
+    });
+    t+=dur;
+  });
+  loopT=setTimeout(playTune,(t-actx.currentTime+2.5)*1000);
+}
+function setMusic(on){
+  musicOn=on;
+  if(on){
+    try{
+      if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==="suspended")actx.resume();
+      playTune();
+    }catch(e){musicOn=false}
+  }else{
+    clearTimeout(loopT);
+    if(master){try{master.disconnect()}catch(e){}master=null}
+  }
+  $("#music").setAttribute("aria-pressed",musicOn?"true":"false");
+}
+$("#music").onclick=function(){setMusic(!musicOn)};
+$("#jarBtn").onclick=function(){jarI=pick(T[lang].jar.length,jarI);renderExtra()};
+$("#dateBtn").onclick=function(){
+  var b=this,n=0;b.disabled=true;
+  var iv=setInterval(function(){
+    dateI=pick(T[lang].dates.length,dateI);renderExtra();n++;
+    if(n>=12){clearInterval(iv);b.disabled=false;if(!reduce)burst()}
+  },reduce?1:110);
+};
+$("#wishSave").onclick=function(){
+  try{localStorage.setItem("hana-wish",$("#wishBox").value)}catch(e){}
+  wishSaved=true;renderExtra();if(!reduce)burst();
+};
+function render(){
+  var t=T[lang];
+  document.documentElement.lang=lang==="am"?"am":lang==="om"?"om":"en";
+  document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=t[e.dataset.k]});
+  $("#letterBody").innerHTML=t.letter.map(function(p){return "<p>"+p+"</p>"}).join("")+'<p class="sign">'+t.sign+"</p>";
+  $("#tl").innerHTML=t.story.map(function(s){return "<li><h3>"+s[0]+"</h3><p>"+s[1]+"</p></li>"}).join("");
+  var open=[].map.call(document.querySelectorAll(".rc"),function(c){return c.getAttribute("aria-expanded")==="true"});
+  $("#cards").innerHTML=t.reasons.map(function(r,i){
+    return '<button class="rc" aria-expanded="'+(open[i]?"true":"false")+'"><span class="t">'+r[0]+'</span><span class="b">'+r[1]+'</span><span class="hint">'+t.tap+"</span></button>"}).join("");
+  document.querySelectorAll(".rc").forEach(function(c){c.onclick=function(){c.setAttribute("aria-expanded",c.getAttribute("aria-expanded")==="true"?"false":"true")}});
+  $("#l-en").setAttribute("aria-pressed",lang==="en");$("#l-am").setAttribute("aria-pressed",lang==="am");$("#l-om").setAttribute("aria-pressed",lang==="om");
+  renderExtra();
+}
+$("#l-en").onclick=function(){lang="en";render()};
+$("#l-am").onclick=function(){lang="am";render()};
+$("#l-om").onclick=function(){lang="om";render()};
+render();
+
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function floatHearts(n){
+  if(reduce)return;
+  for(var i=0;i<n;i++){(function(i){setTimeout(function(){
+    var h=document.createElement("div");h.className="float";h.textContent="♥";
+    h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*26)+"px";
+    h.style.animationDuration=(6+Math.random()*6)+"s";document.body.appendChild(h);
+    setTimeout(function(){h.remove()},13000)},i*350)})(i)}
+}
+$("#open").onclick=function(){
+  setMusic(true);
+  $("#intro").hidden=true;$("#gift").hidden=false;window.scrollTo(0,0);floatHearts(18);
+};
+
+/* confetti */
+var cv=$("#fx"),cx=cv.getContext("2d"),parts=[],running=false;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+size();addEventListener("resize",size);
+function burst(){
+  var cols=["#d9436f","#ff7a9d","#f7b5c6","#f0c26a","#ffffff"];
+  for(var i=0;i<140;i++){parts.push({x:innerWidth/2,y:innerHeight*0.55,vx:(Math.random()-.5)*14,vy:-Math.random()*16-4,s:6+Math.random()*10,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,heart:i%3===0,life:0})}
+  if(!running){running=true;requestAnimationFrame(tick)}
+}
+function tick(){
+  var d=devicePixelRatio;cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.y<innerHeight+40&&p.life<260});
+  parts.forEach(function(p){
+    p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life++;
+    cx.save();cx.translate(p.x*d,p.y*d);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.life/260);
+    if(p.heart){cx.font=(p.s*2*d)+"px sans-serif";cx.textAlign="center";cx.fillText("♥",0,0)}
+    else cx.fillRect(-p.s*d/2,-p.s*d/4,p.s*d,p.s*d/2);
+    cx.restore()});
+  if(parts.length)requestAnimationFrame(tick);else running=false;
+}
+$("#blow").onclick=function(){
+  $("#cake").classList.add("out");
+  this.hidden=true;$("#wish").hidden=false;
+  if(!reduce){burst();setTimeout(burst,500);setTimeout(burst,1000)}
+  $("#wish").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+};
+</script>
+
+</html>
