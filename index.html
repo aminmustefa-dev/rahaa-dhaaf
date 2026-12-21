@@ -254,7 +254,7 @@ function renderExtra(){
   $("#coupons").innerHTML=t.coupons.map(function(c,i){var d=redeemed[i];
     return '<button class="cp'+(d?" done":"")+'" data-i="'+i+'"><span>'+c+"</span><em>"+(d?t.redeemed:t.redeem)+"</em></button>"}).join("");
   document.querySelectorAll(".cp").forEach(function(b){b.onclick=function(){
-    redeemed[b.dataset.i]=true;try{localStorage.setItem("hana-cp",JSON.stringify(redeemed))}catch(e){}
+    redeemed[b.dataset.i]=true;try{localStorage.setItem("Timiree-cp",JSON.stringify(redeemed))}catch(e){}
     renderExtra();if(!reduce)burst()}});
   $("#music").textContent="♪ "+t.music;
   $("#jarOut").textContent=jarI<0?t.jarStart:t.jar[jarI];
