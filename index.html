@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>For Rahaa</title>
-<meta name="claude:search" content="A romantic birthday gift website for a girlfriend named Hana, from Amare. Open the gift, read a love letter, scroll a timeline of moments, tap cards for reasons to love her, then blow out a candle for a confetti finale. Soft rose and plum look, English and Amharic with a language toggle.">
+<title>Rahaa Dhaaf ❤️</title>
+<meta name="description" content="A special gift made with love. Open your gift ❤️">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A birthday gift for Hana">
 <meta name="theme-color" content="#d9436f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="For Hana ♥">
-<meta property="og:description" content="Open your gift">
+<meta property="og:title" content="Rahaa Dhaaf ❤️">
+<meta property="og:description" content="A special gift made with love. Open your gift ❤️">
+<meta property="og:url" content="https://aminmustefa-dev.github.io/rahaa-dhaaf/">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Ethiopic:wght@400;600&display=swap">
 <style>
@@ -104,7 +104,8 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 @media (min-width:900px){body{font-size:19px}.wrap{max-width:720px}}
 @media (prefers-reduced-motion:reduce){.heart,.flame{animation:none}.float{display:none}html{scroll-behavior:auto}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <noscript><p>Please turn on JavaScript to open your gift. / ስጦታውን ለመክፈት JavaScript ያብሩ። / Kennaa banuuf JavaScript banaa.</p></noscript>
   <div class="bar" role="group" aria-label="Language">
@@ -247,7 +248,7 @@ function pick(n,not){var i;do{i=Math.floor(Math.random()*n)}while(i===not&&n>1);
 function renderExtra(){
   var t=T[lang];
   var now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),tg=new Date(now.getFullYear(),11,05);
-  if(tg<d0)tg=new Date(now.getFullYear()+1,11,19);
+  if(tg<d0)tg=new Date(now.getFullYear()+1,11,5);
   var left=Math.round((tg-d0)/864e5);
   $("#count").innerHTML=left===0?'<span class="d">'+t.bdayDate+"</span><b>"+t.bdayToday+"</b>":'<span class="d">'+t.bdayDate+"</span><b>"+left+"</b><span>"+t.daysLeft+"</span>";
   $("#coupons").innerHTML=t.coupons.map(function(c,i){var d=redeemed[i];
@@ -369,5 +370,5 @@ $("#blow").onclick=function(){
   $("#wish").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
 };
 </script>
-
+</body>
 </html>
