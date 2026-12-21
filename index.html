@@ -242,8 +242,8 @@ om:{kicker:"Kennaa xiqqoo, si qofaaf qophaa'e",title:"Baga dhalatte , Timire",in
 var lang="en";
 function $(s){return document.querySelector(s)}
 var redeemed={},jarI=-1,dateI=-1,wishSaved=false;
-try{redeemed=JSON.parse(localStorage.getItem("hana-cp")||"{}")}catch(e){}
-try{var w=localStorage.getItem("hana-wish");if(w){$("#wishBox").value=w;wishSaved=true}}catch(e){}
+try{redeemed=JSON.parse(localStorage.getItem("Timiree-cp")||"{}")}catch(e){}
+try{var w=localStorage.getItem("Rahaanee-wish");if(w){$("#wishBox").value=w;wishSaved=true}}catch(e){}
 function pick(n,not){var i;do{i=Math.floor(Math.random()*n)}while(i===not&&n>1);return i}
 function renderExtra(){
   var t=T[lang];
