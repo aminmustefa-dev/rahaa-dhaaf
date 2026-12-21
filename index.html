@@ -247,8 +247,8 @@ try{var w=localStorage.getItem("hana-wish");if(w){$("#wishBox").value=w;wishSave
 function pick(n,not){var i;do{i=Math.floor(Math.random()*n)}while(i===not&&n>1);return i}
 function renderExtra(){
   var t=T[lang];
-  var now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),tg=new Date(now.getFullYear(),11,05);
-  if(tg<d0)tg=new Date(now.getFullYear()+1,11,5);
+  var now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),tg=new Date(now.getFullYear(),11,15);
+  if(tg<d0)tg=new Date(now.getFullYear()+1,11,15);
   var left=Math.round((tg-d0)/864e5);
   $("#count").innerHTML=left===0?'<span class="d">'+t.bdayDate+"</span><b>"+t.bdayToday+"</b>":'<span class="d">'+t.bdayDate+"</span><b>"+left+"</b><span>"+t.daysLeft+"</span>";
   $("#coupons").innerHTML=t.coupons.map(function(c,i){var d=redeemed[i];
@@ -308,7 +308,7 @@ $("#dateBtn").onclick=function(){
   },reduce?1:110);
 };
 $("#wishSave").onclick=function(){
-  try{localStorage.setItem("hana-wish",$("#wishBox").value)}catch(e){}
+  try{localStorage.setItem("Timiree-wish",$("#wishBox").value)}catch(e){}
   wishSaved=true;renderExtra();if(!reduce)burst();
 };
 function render(){
